@@ -7,6 +7,14 @@ export default [
     lightColor: "#D1C7FF"
   },
   {
+    title: "Toqui",
+    description: "An app to organize soccer pools (quinielas) with friends. Predict match results, compete on leaderboards, and settle bragging rights.",
+    link: "https://toqui.app",
+    color: "#2ECC71",
+    lightColor: "#A3F5C6",
+    bgOpacity: 0.1
+  },
+  {
     title: "Airstrip",
     description: "A free, privacy-first cash flow forecasting tool for SaaS startups. Model MRR, churn, expenses, and payroll across 60 months entirely in the browser.",
     link: "https://getairstrip.com/",
@@ -27,14 +35,6 @@ export default [
     link: "https://drive.google.com/file/d/0B1V5eZaQlxbWb05NN0dkMjY0VTQ/view?usp=sharing",
     color: "#FF6B6B",
     lightColor: "#FFBDBD",
-    bgOpacity: 0.1
-  },
-  {
-    title: "Toqui",
-    description: "An app to organize soccer pools (quinielas) with friends. Predict match results, compete on leaderboards, and settle bragging rights.",
-    link: "https://toqui.app",
-    color: "#2ECC71",
-    lightColor: "#A3F5C6",
     bgOpacity: 0.1
   }
 ]

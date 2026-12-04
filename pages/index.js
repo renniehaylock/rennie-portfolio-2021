@@ -6,25 +6,17 @@ import ContentBox from '../components/contentBox'
 import BlogPostRow from '../components/blogPostRow'
 
 import projects from '../data/projects'
-import blogPosts from '../data/blogPosts'
 import links from '../data/links'
+import { getAllPosts } from '../lib/posts'
 
-export default function Home() {
+export default function Home({ posts }) {
   return (
     <div className={styles.container}>
       <Head />
       <main className={styles.main}>
         <div className="header-section">
-          <div className="rennie-moji">
-            👨‍💻
-            <style jsx>{`
-            .rennie-moji {
-              font-size: 50px;
-              margin-bottom: 30px;
-            }`}</style>
-          </div>
           <TopHeader>Rennie Haylock</TopHeader>
-          <Text large>
+          <Text large serif>
             Hi! I’m Rennie, a software developer, designer and founder living in Seattle.
             I spend most of my time building <a href="https://huntr.co">Huntr</a>.
             You can see some of my projects below.
@@ -46,18 +38,18 @@ export default function Home() {
             })}
           </div>
         </div>
-        {!!blogPosts && blogPosts.length > 0 && (
+        {posts.length > 0 && (
           <div>
             <Heading large>Writing</Heading>
             <div className="grid">
-              {blogPosts.map(({title, link, date, color, description}) => {
+              {posts.map(({slug, title, date, color, description, draft}) => {
                 return <BlogPostRow
-                  key={title}
-                  title={title}
+                  key={slug}
+                  title={draft ? `[Draft] ${title}` : title}
                   description={description}
-                  link={link}
+                  link={`/posts/${slug}`}
                   date={date}
-                  color={color} />
+                  color={color || undefined} />
               })}
             </div>
           </div>
@@ -80,4 +72,8 @@ export default function Home() {
       </main>
     </div>
   )
+}
+
+export async function getStaticProps() {
+  return { props: { posts: getAllPosts() } }
 }

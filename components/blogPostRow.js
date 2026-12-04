@@ -3,8 +3,10 @@ import Link from 'next/link'
 import { Heading, Text } from './typography'
 
 export default function BlogPostRow({ title, description, date, link, color, descriptionColor }) {
+  // Posts on this site open in the same tab; outside links open a new one.
+  const external = !link.startsWith('/')
   return (
-    <Link href={link} target="_blank">
+    <Link href={link} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
       <div className="blog-post-row">
         <Heading small color={color}>
           {title}
