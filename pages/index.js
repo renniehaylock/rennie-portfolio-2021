@@ -20,7 +20,7 @@ export default function Home({ posts }) {
             Hi! I’m Rennie, a software developer, designer and founder living in Seattle.
             I spend most of my time building <a href="https://huntr.co">Huntr</a>.
             You can see some of my projects below.
-            Follow me on <a href="https://twitter.com/RennieHaylock">Twitter</a> or <a href="mailto:renniehaylock@gmail.com">contact me</a>.
+            Follow me on <a href="https://x.com/RennieHaylock">X</a> or <a href="mailto:renniehaylock@gmail.com">contact me</a>.
           </Text>
         </div>
         <div>
