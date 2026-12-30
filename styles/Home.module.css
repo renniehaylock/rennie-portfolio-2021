@@ -7,6 +7,24 @@
   align-items: center;
 }
 
+/* The landing page's content starts lower than other pages, as low as the window allows
+   while the first two project cards still fit above the fold: the title to the second
+   card's bottom is about 580px, plus a 32px margin. Never higher than the site-wide 20%
+   (globals.css), never lower than 34%, so tall screens don't start half-way down.
+   --aurora-gap holds the aurora that much further above the title (lib/aurora.js). */
+.main {
+  top: clamp(20vh, calc(100svh - 612px), 34vh);
+  --aurora-gap: 50px;
+}
+
+/* On phones the cards wrap taller, so only the first one is kept above the fold. */
+@media (max-width: 600px) {
+  .main {
+    top: clamp(20vh, calc(100svh - 640px), 34vh);
+    --aurora-gap: 30px;
+  }
+}
+
 .footer {
   width: 100%;
   height: 100px;

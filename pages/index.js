@@ -26,15 +26,14 @@ export default function Home({ posts }) {
         <div>
           <Heading large>My Projects</Heading>
           <div className="grid">
-            {projects.map(({title, link, color, lightColor, description, bgOpacity}) => {
+            {projects.map(({title, link, color, lightColor, description}) => {
               return <ContentBox
                 key={title}
                 title={title}
                 link={link}
                 color={color}
                 textColor={lightColor}
-                description={description}
-                bgOpacity={bgOpacity} />
+                description={description} />
             })}
           </div>
         </div>
