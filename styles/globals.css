@@ -1,18 +1,7 @@
 /* ---- Page background --------------------------------------------------------
-   A glow near the top that slowly cycles through three colors and drifts to random
-   spots across the top, with grain on top. The elements come from
-   components/backdrop.js, which also picks where the glow drifts to.
-
-   The backdrop is anchored to the top of the page, so it scrolls away as you move
-   down. The glow reaches the base color within the first screen, so there's no seam
-   below it.
-
-   Everything that moves only changes opacity or transform, which the browser does on
-   the GPU without repainting the page:
-   - Colors crossfade: the first glow is always shown, and the second and third fade
-     in and out above it.
-   - The drift moves all three glows together. They're oversized (three screens wide,
-     two tall), so their edges never come into view.
+   A flat base colour with grain, and the animated aurora from
+   components/auroraBackdrop.js across the top of the first screen. The aurora's
+   canvas is transparent between its characters, so the base and grain show through.
 
    Grain is a tiny tiled SVG noise texture: raise the rect's opacity for more grain,
    lower it for less. */
@@ -25,69 +14,21 @@ html {
   background: var(--grain) repeat, var(--base);
 }
 
-.backdrop {
+/* Anchored to the top of the page, so it scrolls away as you move down. */
+.aurora-backdrop {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
-  overflow: hidden;
   z-index: -1;
   pointer-events: none;
 }
 
-.backdrop-mover {
-  position: absolute;
-  /* Oversized on every side, so drifting never uncovers its edges. */
-  top: -50vh;
-  left: -100vw;
-  width: 300vw;
-  height: 200vh;
-  will-change: transform;
-  /* Keep the duration in sync with MOVE_MS in components/backdrop.js. */
-  transition: transform 14s ease-in-out;
-}
-
-.backdrop-glow {
-  position: absolute;
-  inset: 0;
-  /* The layer starts at -100vw / -50vh, so this puts the center at 85vw / 10vh on screen. */
-  background: radial-gradient(circle at 185vw 60vh, var(--glow) 0%, var(--base) 90vh) no-repeat, var(--base);
-}
-
-.backdrop-glow-1 { --glow: #131C19; }
-.backdrop-glow-2 { --glow: #261323; opacity: 0; will-change: opacity; animation: glow-second 36s ease-in-out infinite; }
-.backdrop-glow-3 { --glow: #0E1A38; opacity: 0; will-change: opacity; animation: glow-third 36s ease-in-out infinite; }
-
-.backdrop-grain {
-  position: absolute;
-  inset: 0;
-  background: var(--grain) repeat;
-}
-
-/* Green -> plum (0-33%), plum -> blue (33-66%), blue -> green (70-100%).
-   The plum layer drops out at 67-69% while the blue layer fully covers it. */
-@keyframes glow-second {
-  0%   { opacity: 0; }
-  33%  { opacity: 1; }
-  67%  { opacity: 1; }
-  69%  { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-@keyframes glow-third {
-  0%   { opacity: 0; }
-  33%  { opacity: 0; }
-  66%  { opacity: 1; }
-  70%  { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backdrop-glow-2,
-  .backdrop-glow-3 {
-    animation: none;
-  }
+.aurora-backdrop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 html,
